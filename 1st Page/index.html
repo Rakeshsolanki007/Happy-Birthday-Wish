@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Love Quiz</title>
+  <style>
+    :root {
+      --pink-1: #ffdce8;
+      --pink-2: #ff8eb5;
+      --rose: #ff3f7d;
+      --deep: #5b1536;
+      --card: rgba(255, 255, 255, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { width: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(91, 21, 54, 0.7), rgba(255, 63, 125, 0.35)),
+        url("../assets/photo1.png") center/cover no-repeat fixed;
+      animation: bgPulse 8s ease-in-out infinite alternate;
+    }
+
+    .bg-blur {
+      position: fixed;
+      width: 42vw;
+      height: 42vw;
+      border-radius: 50%;
+      filter: blur(14px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: blobMove 11s ease-in-out infinite alternate;
+    }
+
+    .bg-blur.one {
+      top: -10vw;
+      left: -8vw;
+      background: radial-gradient(circle, rgba(255, 169, 203, 0.8), rgba(255, 169, 203, 0.05));
+    }
+
+    .bg-blur.two {
+      right: -8vw;
+      bottom: -12vw;
+      background: radial-gradient(circle, rgba(189, 134, 255, 0.72), rgba(189, 134, 255, 0.05));
+      animation-delay: 1.6s;
+    }
+
+    @keyframes blobMove {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-24px) scale(1.08); }
+    }
+
+    @keyframes bgPulse {
+      from { filter: saturate(1); }
+      to { filter: saturate(1.2); }
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: rgba(255, 220, 232, 0.9);
+      transform: rotate(45deg);
+      animation: floatUp linear forwards;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .heart::before { left: -7px; }
+    .heart::after { top: -7px; }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(45deg); opacity: 0.95; }
+      to { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+    }
+
+    .quiz-card {
+      width: min(92vw, 560px);
+      max-height: calc(100dvh - 28px);
+      overflow: auto;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      z-index: 3;
+      animation: cardFloat 3.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes cardFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+
+    .title {
+      margin: 0 0 6px;
+      text-align: center;
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      text-shadow: 0 0 20px rgba(255, 189, 218, 0.65);
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      text-align: center;
+      color: var(--pink-1);
+      font-size: 1rem;
+    }
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+
+    legend {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 14px;
+      color: #ffeaf2;
+      font-weight: 600;
+      font-size: 1.07rem;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+      text-transform: capitalize;
+      font-weight: 600;
+    }
+
+    .option:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .option.selected {
+      background: rgba(255, 142, 181, 0.26);
+      border-color: rgba(255, 220, 232, 0.85);
+    }
+
+    .option input { accent-color: var(--rose); }
+
+    .submit-btn {
+      margin-top: 14px;
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      min-height: 46px;
+      padding: 13px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(120deg, #ff5c97, #ff3f7d 45%, #d71f61);
+      box-shadow: 0 12px 25px rgba(215, 31, 97, 0.4);
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s ease;
+    }
+
+    .submit-btn::after {
+      content: "";
+      position: absolute;
+      inset: -130% auto -130% -40%;
+      width: 40%;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.48), transparent);
+      transform: rotate(20deg);
+      animation: btnShine 2.4s linear infinite;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    @keyframes btnShine {
+      from { left: -50%; }
+      to { left: 125%; }
+    }
+
+    .submit-btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    #message {
+      min-height: 24px;
+      text-align: center;
+      margin-top: 12px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 14px 10px;
+        background-attachment: scroll;
+      }
+      .bg-blur {
+        width: 58vw;
+        height: 58vw;
+      }
+      .quiz-card {
+        width: 100%;
+        border-radius: 22px;
+        padding: 18px 14px;
+      }
+      .title {
+        font-size: clamp(1.45rem, 8vw, 2rem);
+      }
+      .subtitle, legend, .option {
+        font-size: 0.96rem;
+      }
+      .option {
+        min-height: 48px;
+      }
+    }
+
+    @media (hover: none) {
+      .option:hover,
+      .submit-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blur one"></div>
+  <div class="bg-blur two"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <main class="quiz-card">
+    <h1 class="title">Happy Birthday Madam Ji</h1>
+    <p class="subtitle">Aaj ka love exam pass karo, then surprise unlocked.</p>
+
+    <fieldset>
+      <legend>What name suits you the most in my heart?</legend>
+      <label class="option"><input type="radio" name="answer" value="nagin" /> nagin</label>
+      <label class="option"><input type="radio" name="answer" value="madam ji" /> madam ji</label>
+      <label class="option"><input type="radio" name="answer" value="kaali" /> kaali</label>
+    </fieldset>
+
+    <button class="submit-btn" id="submit-btn" disabled>Submit Answer</button>
+    <div id="message"></div>
+  </main>
+
+  <audio id="bgMusic" src="Soulmate.mp3" loop preload="auto"></audio>
+
+  <script>
+    const options = document.querySelectorAll(".option");
+    const submitBtn = document.getElementById("submit-btn");
+    const message = document.getElementById("message");
+    const bgMusic = document.getElementById("bgMusic");
+    const heartsLayer = document.getElementById("hearts");
+    let selectedAnswer = "";
+
+    document.body.addEventListener("click", () => {
+      bgMusic.volume = 0.5;
+      bgMusic.play().catch(() => {});
+    }, { once: true });
+
+    options.forEach((option) => {
+      option.addEventListener("click", () => {
+        options.forEach((o) => o.classList.remove("selected"));
+        option.classList.add("selected");
+        selectedAnswer = option.querySelector("input").value;
+        submitBtn.disabled = false;
+        message.textContent = "";
+      });
+    });
+
+    function makeHeart() {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.bottom = "-20px";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      heartsLayer.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(makeHeart, 260);
+
+    submitBtn.addEventListener("click", () => {
+      if (selectedAnswer === "madam ji") {
+        message.style.color = "#d2ffd8";
+        message.textContent = "Correct, my Madam Ji. Opening your surprise...";
+        setTimeout(() => {
+          window.location.href = "../2nd%20Page/index3.html";
+        }, 1700);
+      } else {
+        message.style.color = "#ffe2eb";
+        message.textContent = "Nope, try once again my love.";
+        selectedAnswer = "";
+        submitBtn.disabled = true;
+        options.forEach((o) => o.classList.remove("selected"));
+      }
+    });
+  </script>
+</body>
+</html>

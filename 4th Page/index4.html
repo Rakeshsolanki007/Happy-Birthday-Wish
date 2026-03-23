@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Love Note</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      padding: 20px 14px;
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 143, 192, 0.4), transparent 36%),
+        radial-gradient(circle at 78% 80%, rgba(255, 203, 225, 0.28), transparent 35%),
+        linear-gradient(160deg, #3b0c23, #7f1e49 48%, #c33973);
+      animation: warmShift 10s ease-in-out infinite alternate;
+    }
+
+    html, body { width: 100%; }
+
+    @keyframes warmShift {
+      from { filter: saturate(1); }
+      to { filter: saturate(1.2); }
+    }
+
+    .final-card {
+      width: min(92vw, 760px);
+      max-height: calc(100dvh - 28px);
+      overflow: auto;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+      padding: clamp(20px, 4vw, 34px);
+      animation: cardLift 4.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes cardLift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+    }
+
+    p {
+      margin: 8px auto 18px;
+      width: min(90%, 640px);
+      line-height: 1.65;
+      color: #ffe5f0;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .final-photo {
+      width: min(82vw, 320px);
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .final-photo:hover {
+      transform: scale(1.03);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      min-height: 46px;
+      padding: 12px 20px;
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      background: linear-gradient(120deg, #ff6ca9, #d9246a);
+      box-shadow: 0 10px 24px rgba(217, 36, 106, 0.4);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(217, 36, 106, 0.52);
+    }
+
+    .falling-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: rgba(255, 224, 236, 0.9);
+      transform: rotate(45deg);
+      animation: drop linear forwards;
+      box-shadow: 0 0 10px rgba(255, 165, 200, 0.65);
+    }
+
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .heart::before { left: -6px; }
+    .heart::after { top: -6px; }
+
+    @keyframes drop {
+      to {
+        transform: translateY(110vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+      .final-card {
+        width: 100%;
+        border-radius: 22px;
+        padding: 16px 12px 20px;
+      }
+      h1 {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+      }
+      p {
+        width: 100%;
+        font-size: 0.96rem;
+        line-height: 1.58;
+      }
+      .final-photo {
+        width: 100%;
+        max-width: 310px;
+      }
+      .actions {
+        width: 100%;
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (hover: none) {
+      .btn:hover,
+      .final-photo:hover {
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="heartLayer" class="falling-hearts"></div>
+
+  <main class="final-card">
+    <h1>Happy Birthday, My Madam Ji</h1>
+    <p>
+      Tum meri life ka sabse pyara part ho. Thank you for your love, your care,
+      and every small smile you give me. I promise to always stand with you,
+      respect you, and love you with all my heart.
+    </p>
+    <img class="final-photo" src="../assets/photo3.png" alt="Birthday memory photo" />
+    <div class="actions">
+      <a class="btn" href="../1st%20Page/index.html">Replay Surprise</a>
+      <button class="btn" id="loveBtn" type="button">Tap for More Love</button>
+    </div>
+  </main>
+
+  <audio id="bgMusic" src="../1st Page/Soulmate.mp3" loop preload="auto"></audio>
+
+  <script>
+    const bgMusic = document.getElementById("bgMusic");
+    const heartLayer = document.getElementById("heartLayer");
+    const loveBtn = document.getElementById("loveBtn");
+
+    document.addEventListener("click", () => {
+      bgMusic.volume = 0.5;
+      bgMusic.play().catch(() => {});
+    }, { once: true });
+
+    function spawnHeartBurst(count) {
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("span");
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "-14px";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        heartLayer.appendChild(heart);
+        setTimeout(() => heart.remove(), 6500);
+      }
+    }
+
+    setInterval(() => spawnHeartBurst(4), 520);
+    loveBtn.addEventListener("click", () => spawnHeartBurst(40));
+  </script>
+
+</body>
+</html>

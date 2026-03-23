@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Wishes For Madam Ji</title>
+  <style>
+    :root {
+      --glass: rgba(255, 255, 255, 0.14);
+      --text: #fff4fb;
+      --rose: #ff4f91;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { width: 100%; }
+
+    body, html {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        linear-gradient(145deg, rgba(93, 18, 51, .66), rgba(255, 89, 151, .36)),
+        url("../assets/photo2.png") center/cover fixed no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      color: var(--text);
+      overflow: hidden;
+      animation: pageGlow 9s ease-in-out infinite alternate;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(10px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.38;
+      animation: floatOrb 8s ease-in-out infinite alternate;
+    }
+
+    .orb.pink {
+      width: 28vw;
+      height: 28vw;
+      top: -8vw;
+      left: -6vw;
+      background: radial-gradient(circle, rgba(255, 140, 187, 0.8), rgba(255, 140, 187, 0.05));
+    }
+
+    .orb.blue {
+      width: 30vw;
+      height: 30vw;
+      right: -8vw;
+      bottom: -10vw;
+      background: radial-gradient(circle, rgba(125, 179, 255, 0.8), rgba(125, 179, 255, 0.05));
+      animation-delay: 1.5s;
+    }
+
+    @keyframes floatOrb {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-18px) scale(1.08); }
+    }
+
+    @keyframes pageGlow {
+      from { filter: saturate(1); }
+      to { filter: saturate(1.18); }
+    }
+
+    .wish-container {
+      width: min(920px, 96vw);
+      max-height: calc(100dvh - 30px);
+      overflow: auto;
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 30px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: clamp(18px, 4vw, 36px);
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+      z-index: 2;
+      animation: cardFloat 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes cardFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      letter-spacing: .5px;
+    }
+
+    ul.wishes-list {
+      list-style: none;
+      margin: 20px 0 24px;
+      text-align: left;
+      display: grid;
+      gap: 10px;
+    }
+
+    ul.wishes-list li {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-weight: 600;
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    ul.wishes-list li:hover {
+      transform: translateX(6px);
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .photo-strip {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 22px;
+    }
+
+    .photo-strip img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .photo-strip img:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+    }
+
+    .next-btn {
+      display: inline-block;
+      min-height: 46px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      color: white;
+      text-decoration: none;
+      background: linear-gradient(120deg, #ff5d9c, #d9246a);
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(217, 36, 106, 0.4);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(217, 36, 106, 0.5);
+    }
+
+    @media (max-width: 700px) {
+      body, html {
+        padding: 12px;
+        background-attachment: scroll;
+      }
+      .wish-container {
+        width: 100%;
+        border-radius: 22px;
+        padding: 16px 13px 20px;
+      }
+      ul.wishes-list {
+        gap: 8px;
+      }
+      ul.wishes-list li {
+        font-size: 0.94rem;
+      }
+      .photo-strip {
+        grid-template-columns: 1fr;
+      }
+      .photo-strip img {
+        max-height: 300px;
+      }
+      .next-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    @media (hover: none) {
+      ul.wishes-list li:hover,
+      .photo-strip img:hover,
+      .next-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <span class="orb pink"></span>
+  <span class="orb blue"></span>
+
+  <main class="wish-container" role="main" aria-label="Happy Birthday Wishes">
+    <h1>Happy Birthday, Madam Ji</h1>
+    <ul class="wishes-list" aria-live="polite">
+      <li>To the most beautiful girl, happy birthday my love.</li>
+      <li>May your smile stay as bright as this special day.</li>
+      <li>Every moment with you feels magical and warm.</li>
+      <li>You are my peace, my person, and my forever favorite.</li>
+      <li>Thank you for making my life softer and sweeter.</li>
+      <li>I pray this year gives you endless happiness.</li>
+    </ul>
+
+    <div class="photo-strip" aria-label="Photo memories">
+      <img src="../assets/photo1.png" alt="Memory photo one" />
+      <img src="../assets/photo2.png" alt="Memory photo two" />
+      <img src="../assets/photo3.png" alt="Memory photo three" />
+    </div>
+
+    <a href="../3rd%20Page/Index-2.html" class="next-btn" role="button" aria-label="Go to Surprise Page">Open Romantic Surprise</a>
+  </main>
+
+  <audio id="bgMusic" src="../1st Page/Soulmate.mp3" loop preload="auto"></audio>
+
+  <script>
+    const bgMusic = document.getElementById("bgMusic");
+    function enableMusicOnce() {
+      bgMusic.volume = 0.5;
+      bgMusic.play().catch(() => {});
+    }
+    document.addEventListener("click", enableMusicOnce, { capture: true, once: true });
+    document.addEventListener("touchstart", enableMusicOnce, { capture: true, once: true });
+  </script>
+
+</body>
+</html>
